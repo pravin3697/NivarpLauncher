@@ -465,9 +465,9 @@ class SettingsFragment : Fragment(), View.OnClickListener, View.OnLongClickListe
         binding.alignHomeLeft.setOnClickListener(this)
         binding.alignHomeCenter.setOnClickListener(this)
         binding.alignHomeRight.setOnClickListener(this)
-        binding.alignHomeTop.setOnClickListener(this)
-        binding.alignHomeVerticalCenter.setOnClickListener(this)
-        binding.alignHomeBottom.setOnClickListener(this)
+        binding.alignHomeTop?.setOnClickListener(this)
+        binding.alignHomeVerticalCenter?.setOnClickListener(this)
+        binding.alignHomeBottom?.setOnClickListener(this)
 
         binding.alignScreenTimeLeft.setOnClickListener(this)
         binding.alignScreenTimeCenter.setOnClickListener(this)
@@ -908,7 +908,7 @@ class SettingsFragment : Fragment(), View.OnClickListener, View.OnLongClickListe
 
     private fun setupSliders() {
         // Mutate drawables to prevent shared state highlights
-        val seekBars = listOf(
+        val seekBars = listOfNotNull(
             binding.appsNumSeekBar,
             binding.iconsNumSeekBar,
             binding.homeOpacitySeekBar,
@@ -946,35 +946,39 @@ class SettingsFragment : Fragment(), View.OnClickListener, View.OnLongClickListe
         // Home apps bottom offset: 0..160 dp in steps of 8 dp (progress 0..20).
         val homeOffsetStep = 8
         val homeOffsetProgress = (prefs.homeBottomOffsetDp / homeOffsetStep).coerceIn(0, 20)
-        binding.homeBottomOffsetSeekBar.max = 20
-        binding.homeBottomOffsetSeekBar.progress = homeOffsetProgress
-        binding.homeBottomOffsetValue.text = "${homeOffsetProgress * homeOffsetStep} dp"
-        binding.homeBottomOffsetSeekBar.onChange(
-            onProgress = { progress, _ ->
-                binding.homeBottomOffsetValue.text = "${progress * homeOffsetStep} dp"
-            },
-            onStop = { progress ->
-                prefs.homeBottomOffsetDp = progress * homeOffsetStep
-                viewModel.updateHomeAlignment(prefs.homeAlignment)
-                viewModel.refreshHome(false)
-            },
-        )
+        binding.homeBottomOffsetSeekBar?.let { seekBar ->
+            seekBar.max = 20
+            seekBar.progress = homeOffsetProgress
+            binding.homeBottomOffsetValue?.text = "${homeOffsetProgress * homeOffsetStep} dp"
+            seekBar.onChange(
+                onProgress = { progress, _ ->
+                    binding.homeBottomOffsetValue?.text = "${progress * homeOffsetStep} dp"
+                },
+                onStop = { progress ->
+                    prefs.homeBottomOffsetDp = progress * homeOffsetStep
+                    viewModel.updateHomeAlignment(prefs.homeAlignment)
+                    viewModel.refreshHome(false)
+                },
+            )
+        }
 
         // Widget vertical offset: 0..200 dp in steps of 10 dp (progress 0..20).
         val widgetOffsetStep = 10
         val widgetOffsetProgress = (prefs.widgetVerticalOffsetDp / widgetOffsetStep).coerceIn(0, 20)
-        binding.widgetVerticalOffsetSeekBar.max = 20
-        binding.widgetVerticalOffsetSeekBar.progress = widgetOffsetProgress
-        binding.widgetVerticalOffsetValue.text = "${widgetOffsetProgress * widgetOffsetStep} dp"
-        binding.widgetVerticalOffsetSeekBar.onChange(
-            onProgress = { progress, _ ->
-                binding.widgetVerticalOffsetValue.text = "${progress * widgetOffsetStep} dp"
-            },
-            onStop = { progress ->
-                prefs.widgetVerticalOffsetDp = progress * widgetOffsetStep
-                viewModel.refreshHome(false)
-            },
-        )
+        binding.widgetVerticalOffsetSeekBar?.let { seekBar ->
+            seekBar.max = 20
+            seekBar.progress = widgetOffsetProgress
+            binding.widgetVerticalOffsetValue?.text = "${widgetOffsetProgress * widgetOffsetStep} dp"
+            seekBar.onChange(
+                onProgress = { progress, _ ->
+                    binding.widgetVerticalOffsetValue?.text = "${progress * widgetOffsetStep} dp"
+                },
+                onStop = { progress ->
+                    prefs.widgetVerticalOffsetDp = progress * widgetOffsetStep
+                    viewModel.refreshHome(false)
+                },
+            )
+        }
 
         setupOpacitySliders()
     }
@@ -1261,12 +1265,17 @@ class SettingsFragment : Fragment(), View.OnClickListener, View.OnLongClickListe
         binding.screenTimeAlignmentDivider.isVisible = screenTimeOn
 
         highlightHorizontal(prefs.homeAlignment, binding.alignHomeLeft, binding.alignHomeCenter, binding.alignHomeRight)
-        val selectedVertical = when (prefs.homeVerticalAlignment) {
-            Gravity.TOP -> binding.alignHomeTop
-            Gravity.CENTER_VERTICAL -> binding.alignHomeVerticalCenter
-            else -> binding.alignHomeBottom
+        val top = binding.alignHomeTop
+        val vCenter = binding.alignHomeVerticalCenter
+        val bottom = binding.alignHomeBottom
+        if (top != null && vCenter != null && bottom != null) {
+            val selectedVertical = when (prefs.homeVerticalAlignment) {
+                Gravity.TOP -> top
+                Gravity.CENTER_VERTICAL -> vCenter
+                else -> bottom
+            }
+            highlightSegment(selectedVertical, top, vCenter, bottom)
         }
-        highlightSegment(selectedVertical, binding.alignHomeTop, binding.alignHomeVerticalCenter, binding.alignHomeBottom)
         highlightHorizontal(prefs.shortcutIconsAlignment, binding.alignIconsLeft, binding.alignIconsCenter, binding.alignIconsRight)
         highlightHorizontal(prefs.screenTimeAlignment, binding.alignScreenTimeLeft, binding.alignScreenTimeCenter, binding.alignScreenTimeRight)
 
@@ -1443,7 +1452,7 @@ class SettingsFragment : Fragment(), View.OnClickListener, View.OnLongClickListe
         val enabled = prefs.widgetEnabled
         binding.widgetEnabled.isChecked = enabled
         binding.widgetChooseRow.visibility = if (enabled) View.VISIBLE else View.GONE
-        binding.widgetOffsetLayout.visibility = if (enabled) View.VISIBLE else View.GONE
+        binding.widgetOffsetLayout?.visibility = if (enabled) View.VISIBLE else View.GONE
         val info = prefs.widgetId.takeIf { it != AppWidgetManager.INVALID_APPWIDGET_ID }
             ?.let(appWidgetManager::getAppWidgetInfo)
         val label = info?.loadLabel(requireContext().packageManager)?.takeIf { it.isNotBlank() }
