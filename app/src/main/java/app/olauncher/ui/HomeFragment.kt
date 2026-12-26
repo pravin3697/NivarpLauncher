@@ -353,7 +353,7 @@ class HomeFragment : Fragment(), View.OnClickListener, View.OnLongClickListener 
 
     // Keep the home apps text clear of the icons column when they are on the same side
     private fun applyAppsPaddingForIcons() {
-        val base = 24.dpToPx()
+        val base = prefs.homeSideOffsetDp.dpToPx()
         val textSizeScale = prefs.surfaceTextSizeScale(home = true)
         val iconScale = 1.0f + (textSizeScale - 1.0f) / 2.0f
         val reserve = (68 * iconScale).toInt().dpToPx()

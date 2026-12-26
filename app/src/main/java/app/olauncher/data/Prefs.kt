@@ -141,6 +141,7 @@ class Prefs(private val context: Context) {
     var screenTimeAlignment by int("SCREEN_TIME_ALIGNMENT", Gravity.END)
     var homeVerticalAlignment by int("HOME_VERTICAL_ALIGNMENT", Gravity.BOTTOM)
     var homeBottomOffsetDp by int("HOME_BOTTOM_OFFSET_DP", 0)
+    var homeSideOffsetDp by int("HOME_SIDE_OFFSET_DP", 24)
     var appLabelAlignment by int("APP_LABEL_ALIGNMENT", Gravity.START)
 
     // ---- Home screen ----

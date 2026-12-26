@@ -909,6 +909,7 @@ class SettingsFragment : Fragment(), View.OnClickListener, View.OnLongClickListe
     private fun setupSliders() {
         // Mutate drawables to prevent shared state highlights
         val seekBars = listOfNotNull(
+            binding.homeSideOffsetSeekBar
             binding.appsNumSeekBar,
             binding.iconsNumSeekBar,
             binding.homeOpacitySeekBar,
@@ -964,7 +965,25 @@ binding.homeBottomOffsetLabel?.text = "Apps bottom offset"
                 },
             )
         }
-
+// Home apps side space: 0..80 dp in steps of 4 dp (progress 0..20).
+     val homeSideStep = 4
+     val homeSideProgress = (prefs.homeSideOffsetDp / homeSideStep).coerceIn(0, 20)
+     binding.homeSideOffsetLabel?.text = "Apps side space"
+     binding.homeSideOffsetSeekBar?.let { seekBar ->
+         seekBar.max = 20
+         seekBar.progress = homeSideProgress
+         binding.homeSideOffsetValue?.text = "${homeSideProgress * homeSideStep} dp"
+         seekBar.onChange(
+             onProgress = { progress, _ ->
+                 binding.homeSideOffsetValue?.text = "${progress * homeSideStep} dp"
+             },
+             onStop = { progress ->
+                 prefs.homeSideOffsetDp = progress * homeSideStep
+                 viewModel.updateHomeAlignment(prefs.homeAlignment)
+                 viewModel.refreshHome(false)
+             },
+         )
+     }
         // Widget vertical offset: 0..200 dp in steps of 10 dp (progress 0..20).
         val widgetOffsetStep = 10
         val widgetOffsetProgress = (prefs.widgetVerticalOffsetDp / widgetOffsetStep).coerceIn(0, 20)
