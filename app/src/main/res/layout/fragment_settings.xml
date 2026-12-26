@@ -1908,7 +1908,9 @@
                 android:layout_marginTop="24dp"
                 android:layout_marginBottom="4dp"
                 android:gravity="center_horizontal"
-                android:orientation="horizontal">
+                android:orientation="horizontal"
+                android:visibility="gone">
+                
 
                 <ImageView
                     android:id="@+id/share"
@@ -1951,7 +1953,9 @@
                 android:layout_marginTop="12dp"
                 android:layout_marginBottom="8dp"
                 android:gravity="center_horizontal"
+                android:visibility="gone"
                 android:orientation="horizontal">
+                
 
                 <androidx.appcompat.widget.AppCompatTextView
                     android:id="@+id/website"
