@@ -344,6 +344,10 @@ class HomeFragment : Fragment(), View.OnClickListener, View.OnLongClickListener 
             binding.shortcutIconsLayout.layoutParams = lp
         }
 
+        val bottomOffsetPx = -prefs.homeBottomOffsetDp.dpToPx().toFloat()
+        binding.homeAppsLayout.translationY = bottomOffsetPx
+        binding.shortcutIconsLayout.translationY = bottomOffsetPx
+
         applyAppsPaddingForIcons()
     }
 
@@ -1235,14 +1239,14 @@ class HomeFragment : Fragment(), View.OnClickListener, View.OnLongClickListener 
         val parentBottom = root.height - root.paddingBottom
         val apps = binding.homeAppsLayout
         val icons = binding.shortcutIconsLayout
-        val appsTop = homeAppViews().firstOrNull { it.isVisible }?.let { apps.top + it.top }
+        val appsTop = homeAppViews().firstOrNull { it.isVisible }?.let { apps.top + apps.translationY.toInt() + it.top }
         val iconsTop = shortcutIconViews().firstOrNull { it.isVisible }
-            ?.takeIf { icons.isVisible }?.let { icons.top + it.top }
+            ?.takeIf { icons.isVisible }?.let { icons.top + icons.translationY.toInt() + it.top }
         val gap = 12.dpToPx()
         val bottom = minOf(appsTop ?: parentBottom, iconsTop ?: parentBottom, parentBottom) - gap
         val top = maxOf(root.paddingTop, listOf(binding.dateTimeLayout, binding.tvScreenTime, binding.reorderDone)
             .filter { it.isVisible }.maxOfOrNull { it.bottom + gap } ?: 0)
-        fun column(view: View) = WidgetHomeColumn(view.top, view.height, view.paddingTop, view.paddingBottom)
+        fun column(view: View) = WidgetHomeColumn(view.top + view.translationY.toInt(), view.height, view.paddingTop, view.paddingBottom)
         val previous = widgetPickerState.home
         val shortcuts = if (icons.isVisible) column(icons) else previous?.shortcuts?.takeIf {
             previous.bottom == parentBottom
@@ -1286,9 +1290,11 @@ class HomeFragment : Fragment(), View.OnClickListener, View.OnLongClickListener 
         // if the user has already placed one and the available space is now smaller.
         val scale = if (fixed) minOf(1f, space.width.toFloat() / width, space.height.toFloat() / height) else 1f
         val displayedHeight = (height * scale).toInt()
+        val maxExtraBottom = (space.height - displayedHeight).coerceAtLeast(0)
+        val targetBottomMargin = space.bottomMargin + prefs.widgetVerticalOffsetDp.dpToPx().coerceIn(0, maxExtraBottom)
         val containerHeight = if (fixed) displayedHeight else FrameLayout.LayoutParams.WRAP_CONTENT
-        if (params.bottomMargin != space.bottomMargin || params.height != containerHeight) {
-            params.bottomMargin = space.bottomMargin
+        if (params.bottomMargin != targetBottomMargin || params.height != containerHeight) {
+            params.bottomMargin = targetBottomMargin
             params.height = containerHeight
             container.layoutParams = params
         }

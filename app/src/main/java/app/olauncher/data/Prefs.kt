@@ -140,6 +140,7 @@ class Prefs(private val context: Context) {
     var shortcutIconsAlignment by int("SHORTCUT_ICONS_ALIGNMENT", Gravity.END)
     var screenTimeAlignment by int("SCREEN_TIME_ALIGNMENT", Gravity.END)
     var homeVerticalAlignment by int("HOME_VERTICAL_ALIGNMENT", Gravity.BOTTOM)
+    var homeBottomOffsetDp by int("HOME_BOTTOM_OFFSET_DP", 0)
     var appLabelAlignment by int("APP_LABEL_ALIGNMENT", Gravity.START)
 
     // ---- Home screen ----
@@ -279,6 +280,7 @@ class Prefs(private val context: Context) {
     var widgetId by int("WIDGET_ID", -1)
     var pendingWidgetId by int("PENDING_WIDGET_ID", -1)
     var widgetEnabled by bool("WIDGET_ENABLED")
+    var widgetVerticalOffsetDp by int("WIDGET_VERTICAL_OFFSET_DP", 0)
     var widgetProviderPackage by string("WIDGET_PROVIDER_PACKAGE")
     var widgetProviderClass by string("WIDGET_PROVIDER_CLASS")
 

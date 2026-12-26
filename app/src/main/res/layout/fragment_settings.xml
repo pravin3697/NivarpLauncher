@@ -607,6 +607,51 @@
                         android:text="@string/none"  android:tag="settings:none" />
                 </LinearLayout>
 
+                <LinearLayout
+                    android:id="@+id/widgetOffsetLayout"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            style="@style/TextSmall"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_marginStart="8dp"
+                            android:paddingVertical="8dp"
+                            android:text="Widget vertical offset"
+                            android:textColor="?attr/primaryColor" />
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            android:id="@+id/widgetVerticalOffsetValue"
+                            style="@style/TextSmallBold"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="8dp"
+                            android:paddingVertical="8dp"
+                            tools:text="0 dp" />
+                    </LinearLayout>
+
+                    <SeekBar
+                        android:id="@+id/widgetVerticalOffsetSeekBar"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginHorizontal="6dp"
+                        android:max="20"
+                        android:progressBackgroundTint="#619E9E9E"
+                        android:progressTint="#3B82F6"
+                        android:thumbTint="#3B82F6" />
+                </LinearLayout>
+
             </LinearLayout>
 
             <!-- ============ Layout & positioning card ============ -->
@@ -833,6 +878,122 @@
                             android:src="@drawable/ic_align_right"
                             android:contentDescription="@string/right" />
                     </LinearLayout>
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1px"
+                    android:layout_marginHorizontal="8dp"
+                    android:layout_marginVertical="6dp"
+                    android:background="@drawable/divider_light" />
+
+                <!-- Vertical app alignment -->
+                <LinearLayout
+                    android:id="@+id/appVerticalAlignmentRow"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        style="@style/TextSmall"
+                        android:layout_marginStart="8dp"
+                        android:layout_marginEnd="12dp"
+                        app:drawableStartCompat="@drawable/ic_align_down"
+                        android:drawablePadding="12dp"
+                        android:paddingVertical="8dp"
+                        android:text="Vertical alignment"
+                        android:textColor="?attr/primaryColor"
+                        app:drawableTint="?attr/primaryColor" />
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/segmented_track"
+                        android:orientation="horizontal"
+                        android:layoutDirection="ltr"
+                        android:padding="2dp">
+
+                        <ImageView
+                            android:id="@+id/alignHomeTop"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:padding="7dp"
+                            android:rotation="180"
+                            android:src="@drawable/ic_align_down"
+                            android:contentDescription="Top" />
+
+                        <ImageView
+                            android:id="@+id/alignHomeVerticalCenter"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:padding="7dp"
+                            android:src="@drawable/ic_align_center"
+                            android:contentDescription="@string/center" />
+
+                        <ImageView
+                            android:id="@+id/alignHomeBottom"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:padding="7dp"
+                            android:src="@drawable/ic_align_down"
+                            android:contentDescription="Bottom" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1px"
+                    android:layout_marginHorizontal="8dp"
+                    android:layout_marginVertical="6dp"
+                    android:background="@drawable/divider_light" />
+
+                <!-- Home apps bottom offset -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:orientation="vertical">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            style="@style/TextSmall"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_marginStart="8dp"
+                            android:paddingVertical="8dp"
+                            android:text="Apps bottom offset"
+                            android:textColor="?attr/primaryColor" />
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            android:id="@+id/homeBottomOffsetValue"
+                            style="@style/TextSmallBold"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="8dp"
+                            android:paddingVertical="8dp"
+                            tools:text="0 dp" />
+                    </LinearLayout>
+
+                    <SeekBar
+                        android:id="@+id/homeBottomOffsetSeekBar"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginHorizontal="6dp"
+                        android:max="20"
+                        android:progressBackgroundTint="#619E9E9E"
+                        android:progressTint="#3B82F6"
+                        android:thumbTint="#3B82F6" />
                 </LinearLayout>
 
                 <View

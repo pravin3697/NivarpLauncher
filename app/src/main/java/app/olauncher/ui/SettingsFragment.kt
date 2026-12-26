@@ -382,6 +382,9 @@ class SettingsFragment : Fragment(), View.OnClickListener, View.OnLongClickListe
             R.id.alignHomeLeft -> updateHomeHorizontalAlignment(Gravity.START)
             R.id.alignHomeCenter -> updateHomeHorizontalAlignment(Gravity.CENTER)
             R.id.alignHomeRight -> updateHomeHorizontalAlignment(Gravity.END)
+            R.id.alignHomeTop -> updateHomeVerticalAlignment(Gravity.TOP)
+            R.id.alignHomeVerticalCenter -> updateHomeVerticalAlignment(Gravity.CENTER_VERTICAL)
+            R.id.alignHomeBottom -> updateHomeVerticalAlignment(Gravity.BOTTOM)
 
             R.id.alignScreenTimeLeft -> updateScreenTimeAlignment(Gravity.START)
             R.id.alignScreenTimeCenter -> updateScreenTimeAlignment(Gravity.CENTER)
@@ -462,6 +465,9 @@ class SettingsFragment : Fragment(), View.OnClickListener, View.OnLongClickListe
         binding.alignHomeLeft.setOnClickListener(this)
         binding.alignHomeCenter.setOnClickListener(this)
         binding.alignHomeRight.setOnClickListener(this)
+        binding.alignHomeTop.setOnClickListener(this)
+        binding.alignHomeVerticalCenter.setOnClickListener(this)
+        binding.alignHomeBottom.setOnClickListener(this)
 
         binding.alignScreenTimeLeft.setOnClickListener(this)
         binding.alignScreenTimeCenter.setOnClickListener(this)
@@ -906,7 +912,9 @@ class SettingsFragment : Fragment(), View.OnClickListener, View.OnLongClickListe
             binding.appsNumSeekBar,
             binding.iconsNumSeekBar,
             binding.homeOpacitySeekBar,
-            binding.drawerOpacitySeekBar
+            binding.drawerOpacitySeekBar,
+            binding.homeBottomOffsetSeekBar,
+            binding.widgetVerticalOffsetSeekBar
         )
         seekBars.forEach { seekBar ->
             seekBar.thumb?.mutate()
@@ -933,6 +941,39 @@ class SettingsFragment : Fragment(), View.OnClickListener, View.OnLongClickListe
         binding.iconsNumSeekBar.onChange(
             onProgress = { progress, _ -> binding.homeIconsNum.text = (progress + ICONS_NUM_MIN).toString() },
             onStop = { progress -> updateHomeIconsNum(progress + ICONS_NUM_MIN) },
+        )
+
+        // Home apps bottom offset: 0..160 dp in steps of 8 dp (progress 0..20).
+        val homeOffsetStep = 8
+        val homeOffsetProgress = (prefs.homeBottomOffsetDp / homeOffsetStep).coerceIn(0, 20)
+        binding.homeBottomOffsetSeekBar.max = 20
+        binding.homeBottomOffsetSeekBar.progress = homeOffsetProgress
+        binding.homeBottomOffsetValue.text = "${homeOffsetProgress * homeOffsetStep} dp"
+        binding.homeBottomOffsetSeekBar.onChange(
+            onProgress = { progress, _ ->
+                binding.homeBottomOffsetValue.text = "${progress * homeOffsetStep} dp"
+            },
+            onStop = { progress ->
+                prefs.homeBottomOffsetDp = progress * homeOffsetStep
+                viewModel.updateHomeAlignment(prefs.homeAlignment)
+                viewModel.refreshHome(false)
+            },
+        )
+
+        // Widget vertical offset: 0..200 dp in steps of 10 dp (progress 0..20).
+        val widgetOffsetStep = 10
+        val widgetOffsetProgress = (prefs.widgetVerticalOffsetDp / widgetOffsetStep).coerceIn(0, 20)
+        binding.widgetVerticalOffsetSeekBar.max = 20
+        binding.widgetVerticalOffsetSeekBar.progress = widgetOffsetProgress
+        binding.widgetVerticalOffsetValue.text = "${widgetOffsetProgress * widgetOffsetStep} dp"
+        binding.widgetVerticalOffsetSeekBar.onChange(
+            onProgress = { progress, _ ->
+                binding.widgetVerticalOffsetValue.text = "${progress * widgetOffsetStep} dp"
+            },
+            onStop = { progress ->
+                prefs.widgetVerticalOffsetDp = progress * widgetOffsetStep
+                viewModel.refreshHome(false)
+            },
         )
 
         setupOpacitySliders()
@@ -1220,6 +1261,12 @@ class SettingsFragment : Fragment(), View.OnClickListener, View.OnLongClickListe
         binding.screenTimeAlignmentDivider.isVisible = screenTimeOn
 
         highlightHorizontal(prefs.homeAlignment, binding.alignHomeLeft, binding.alignHomeCenter, binding.alignHomeRight)
+        val selectedVertical = when (prefs.homeVerticalAlignment) {
+            Gravity.TOP -> binding.alignHomeTop
+            Gravity.CENTER_VERTICAL -> binding.alignHomeVerticalCenter
+            else -> binding.alignHomeBottom
+        }
+        highlightSegment(selectedVertical, binding.alignHomeTop, binding.alignHomeVerticalCenter, binding.alignHomeBottom)
         highlightHorizontal(prefs.shortcutIconsAlignment, binding.alignIconsLeft, binding.alignIconsCenter, binding.alignIconsRight)
         highlightHorizontal(prefs.screenTimeAlignment, binding.alignScreenTimeLeft, binding.alignScreenTimeCenter, binding.alignScreenTimeRight)
 
@@ -1300,6 +1347,13 @@ class SettingsFragment : Fragment(), View.OnClickListener, View.OnLongClickListe
         // but only while the icons column is actually on screen.
         if (prefs.shortcutIconsEnabled && gravity == prefs.shortcutIconsAlignment) return
         viewModel.updateHomeAlignment(gravity)
+    }
+
+    private fun updateHomeVerticalAlignment(gravity: Int) {
+        if (prefs.homeVerticalAlignment == gravity) return
+        prefs.homeVerticalAlignment = gravity
+        populateAlignment()
+        viewModel.updateHomeAlignment(prefs.homeAlignment)
     }
 
     // Asks the Home screen to enter reorder mode, then returns there. The event is
@@ -1389,6 +1443,7 @@ class SettingsFragment : Fragment(), View.OnClickListener, View.OnLongClickListe
         val enabled = prefs.widgetEnabled
         binding.widgetEnabled.isChecked = enabled
         binding.widgetChooseRow.visibility = if (enabled) View.VISIBLE else View.GONE
+        binding.widgetOffsetLayout.visibility = if (enabled) View.VISIBLE else View.GONE
         val info = prefs.widgetId.takeIf { it != AppWidgetManager.INVALID_APPWIDGET_ID }
             ?.let(appWidgetManager::getAppWidgetInfo)
         val label = info?.loadLabel(requireContext().packageManager)?.takeIf { it.isNotBlank() }
