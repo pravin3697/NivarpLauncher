@@ -628,7 +628,7 @@
                             android:layout_weight="1"
                             android:layout_marginStart="8dp"
                             android:paddingVertical="8dp"
-                            android:text="Widget vertical offset"
+                            android:id="@+id/widgetVerticalOffsetLabel"
                             android:textColor="?attr/primaryColor" />
 
                         <androidx.appcompat.widget.AppCompatTextView
@@ -906,7 +906,7 @@
                         app:drawableStartCompat="@drawable/ic_align_down"
                         android:drawablePadding="12dp"
                         android:paddingVertical="8dp"
-                        android:text="Vertical alignment"
+                        android:id="@+id/appVerticalAlignmentLabel"
                         android:textColor="?attr/primaryColor"
                         app:drawableTint="?attr/primaryColor" />
 
@@ -925,7 +925,7 @@
                             android:padding="7dp"
                             android:rotation="180"
                             android:src="@drawable/ic_align_down"
-                            android:contentDescription="Top" />
+                            android:importantForAccessibility="no" />
 
                         <ImageView
                             android:id="@+id/alignHomeVerticalCenter"
@@ -941,7 +941,7 @@
                             android:layout_height="wrap_content"
                             android:padding="7dp"
                             android:src="@drawable/ic_align_down"
-                            android:contentDescription="Bottom" />
+                            android:importantForAccessibility="no" />
                     </LinearLayout>
                 </LinearLayout>
 
@@ -972,7 +972,7 @@
                             android:layout_weight="1"
                             android:layout_marginStart="8dp"
                             android:paddingVertical="8dp"
-                            android:text="Apps bottom offset"
+                            android:id="@+id/homeBottomOffsetLabel"
                             android:textColor="?attr/primaryColor" />
 
                         <androidx.appcompat.widget.AppCompatTextView

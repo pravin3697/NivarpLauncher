@@ -946,6 +946,9 @@ class SettingsFragment : Fragment(), View.OnClickListener, View.OnLongClickListe
         // Home apps bottom offset: 0..160 dp in steps of 8 dp (progress 0..20).
         val homeOffsetStep = 8
         val homeOffsetProgress = (prefs.homeBottomOffsetDp / homeOffsetStep).coerceIn(0, 20)
+        binding.widgetVerticalOffsetLabel?.text = "Widget vertical offset"
+binding.appVerticalAlignmentLabel?.text = "Vertical alignment"
+binding.homeBottomOffsetLabel?.text = "Apps bottom offset"
         binding.homeBottomOffsetSeekBar?.let { seekBar ->
             seekBar.max = 20
             seekBar.progress = homeOffsetProgress
