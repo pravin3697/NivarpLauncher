@@ -909,7 +909,7 @@ class SettingsFragment : Fragment(), View.OnClickListener, View.OnLongClickListe
     private fun setupSliders() {
         // Mutate drawables to prevent shared state highlights
         val seekBars = listOfNotNull(
-            binding.homeSideOffsetSeekBar
+            binding.homeSideOffsetSeekBar,
             binding.appsNumSeekBar,
             binding.iconsNumSeekBar,
             binding.homeOpacitySeekBar,
