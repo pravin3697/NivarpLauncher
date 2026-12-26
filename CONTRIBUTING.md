@@ -19,8 +19,8 @@ The debug package is `com.pierspad.betterlauncher.debug`, separate from the rele
 Run the Android regression checks on a connected emulator:
 
 ```sh
-adb install -r app/build/outputs/apk/debug/betterlauncher-debug.apk
-adb install -r app/build/outputs/apk/androidTest/debug/betterlauncher-debug-androidTest.apk
+adb install -r app/build/outputs/apk/debug/nivarplauncher-debug.apk
+adb install -r app/build/outputs/apk/androidTest/debug/nivarplauncher-debug-androidTest.apk
 adb shell am instrument -w com.pierspad.betterlauncher.debug.test/app.olauncher.FeedbackRegressionInstrumentation
 ```
 

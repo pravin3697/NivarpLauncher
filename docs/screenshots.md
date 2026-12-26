@@ -10,8 +10,8 @@ Build and install the debug app and test APK on a disposable Android emulator:
 ```sh
 ./gradlew assembleDebug assembleDebugAndroidTest
 export ANDROID_SERIAL=emulator-5580
-adb install -r app/build/outputs/apk/debug/betterlauncher-debug.apk
-adb install -r app/build/outputs/apk/androidTest/debug/betterlauncher-debug-androidTest.apk
+adb install -r app/build/outputs/apk/debug/nivarplauncher-debug.apk
+adb install -r app/build/outputs/apk/androidTest/debug/nivarplauncher-debug-androidTest.apk
 adb shell appwidget grantbind --package com.pierspad.betterlauncher.debug --user 0
 adb shell am instrument -w -e storeScreenshots en \
   com.pierspad.betterlauncher.debug.test/app.olauncher.FeedbackRegressionInstrumentation
